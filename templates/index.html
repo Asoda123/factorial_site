@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Factorial</title>
+</head>
+<body>
+    <form id="forma">
+        <input type="text" id="input">
+        <input type="submit" id="submit">
+    </form>
+<div id="factorial"></div>
+</body>
+
+<script>
+    const form = document.getElementById('forma');
+    const div = document.getElementById('factorial');
+
+    form.addEventListener('submit', function(event){
+        event.preventDefault();
+
+        const text = document.getElementById('input').value;
+
+        fetch(`/factorial?num=${text}`)
+            .then(response => response.json())
+            .then(data => {div.innerHTML = `<p>Factorial : ${data.num}</p>`;
+
+            });
+    });
+
+
+</script>
+</html>
